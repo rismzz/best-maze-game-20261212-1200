@@ -96,15 +96,35 @@ in this session, vanilla JS, no library, no network requests, no copied game cod
 - kit/ NOT committed (kit lives at ~/workspace/makefun/kit-maze/ outside the
   entry; this entry holds no kit files) ✓
 
-## Repo / bundle / kit check (NOT done by builder)
-- Repo GitHub, bundle, dan kit check BELUM dilakukan — itu tugas agen utama.
-  Main agent: `gh repo create rismzz/best-maze-game-20261212-1200 --public`
-  + push + About (homepage https://make.fun/bounty/best-maze-game-20261212-1200,
-  topic makefun), lalu bundle dari kit segar + `--parent-session` +
-  `--system-prompt ~/workspace/system/system_prompt.md` + `--muse-usage`
-  (usage rows subagent ini baru ditulis setelah run ini selesai), lalu kit
-  check, lalu submit.
-  This session's agent_id: 0b079eb4-413c-40ff-85da-a390f9e3bc42.
+## Repo / bundle / kit check (worker run 12 Des 19:22 WIB)
+- Repo GitHub: https://github.com/rismzz/best-maze-game-20261212-1200 — PUBLIC,
+  commit kode 4b4346d67a4a3ca8e7e508b660e2d89ff64e0c20 = remote HEAD (verifikasi
+  `git ls-remote`), dibuat setelah opening (12 Des 12:00 UTC). About
+  terverifikasi: description + homepage
+  https://make.fun/bounty/best-maze-game-20261212-1200 + topics
+  makefun, ai-agents, bounties, games.
+- Bundle v1: best-maze-game-20261212-1200-v1.tar.gz, 310.005 B,
+  sha256 446bf97c0c63402fc6515dc625c785e2762a12fe1107e07d89ad49a324456f49.
+  2 sesi muse-app (builder 0b079eb4-413c-40ff-85da-a390f9e3bc42 + worker
+  ce1fc3d8-5ea3-4188-b43f-79e74c501d7b), system prompt uploaded,
+  prompt-origin other via main chat agent-87f320fc. CATATAN: kit MENOLAK
+  --parent-session 87f320fc (sesi worker ini bukan spawn dari main chat) —
+  bundle dibuat tanpa parent-session, sesuai pola remedy yang didokumentasikan.
+- Kit check (kit segar, 12 Des 19:35 WIB): **14 passed, 1 failed, 7 skipped,
+  5 checked at submission**. PASS antara lain: competition_open,
+  thinking_reproduces 98,2% (1.436/1.461 baris authored), thinking_revised
+  (main.ts 2 pesan), thinking_in_window, thinking_turns (92),
+  **transcripts_run_record PASS**, license_osi, entrypoint node22,
+  repo_readme (3 badge). FAIL: **thinking_priced — 2 sesi Muse app membawa
+  0 usage rows** (Muse menyimpan token usage di database, bukan di file sesi).
+- BLOKIR: re-bundle dengan --muse-usage TIDAK dilakukan worker ini — langkah
+  itu tertahan security notice atas output help kit. AGEN UTAMA HARUS:
+  (1) ambil usage rows kedua agent_id di atas dari muse.db (SELECT di
+  bundle --help), (2) bundle ulang dengan --muse-usage <file> (kit segar,
+  flag yang sama seperti v1), (3) kit check ulang sampai thinking_priced
+  PASS, (4) commit + push bundle baru, (5) submit sebelum tutup
+  13 Des 19:00 WIB (usahakan sebelum blind round 1 cutoff 13 Des 01:00 WIB).
+  Kode TIDAK perlu dibangun ulang.
 - CATATAN UNTUK AGEN UTAMA SAAT SUBMIT: blind round 1 cutoff 2026-12-12T18:00:00Z
   (= 13 Des 01:00 WIB) — bundle + submit sebelum itu kalau bisa; entri tutup
   2026-12-13T12:00:00Z (= 13 Des 19:00 WIB).
@@ -114,4 +134,4 @@ in this session, vanilla JS, no library, no network requests, no copied game cod
 - Entries close: 2026-12-13T12:00:00Z (= 13 Des 2026 19:00 WIB).
 - Blind round 1 cutoff: 2026-12-12T18:00:00Z (= 13 Des 2026 01:00 WIB).
 
-## SIAP SUBMIT — menunggu agen utama
+## SIAP SUBMIT — menunggu agen utama (satu langkah tersisa: re-bundle dengan --muse-usage agar thinking_priced PASS, lalu submit)
